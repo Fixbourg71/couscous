@@ -1,0 +1,412 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── AUTH & USERS ────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  MANAGER
+  TECHNICIAN
+  RECEPTION
+  ACCOUNTANT
+  CLIENT
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  phone          String?
+  passwordHash   String?
+  role           Role      @default(CLIENT)
+  emailVerified  DateTime?
+  image          String?
+  active         Boolean   @default(true)
+  magicToken     String?
+  magicTokenExp  DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  accounts       Account[]
+  sessions       Session[]
+  client         Client?
+  assignedTickets RepairTicket[] @relation("AssignedTechnician")
+  ticketNotes    TicketNote[]
+  auditLogs      AuditLog[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ─── CLIENTS CRM ─────────────────────────────────────────────
+
+model Client {
+  id              String    @id @default(cuid())
+  userId          String?   @unique
+  firstName       String
+  lastName        String
+  email           String    @unique
+  phone           String?
+  address         String?
+  city            String?
+  postalCode      String?
+  country         String    @default("CH")
+  company         String?
+  notes           String?
+  newsletterConsent Boolean @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user            User?     @relation(fields: [userId], references: [id])
+  tickets         RepairTicket[]
+  bookings        Booking[]
+  documents       Document[]
+
+  @@map("clients")
+}
+
+// ─── BOOKINGS ────────────────────────────────────────────────
+
+model Booking {
+  id            String        @id @default(cuid())
+  clientId      String?
+  firstName     String
+  lastName      String
+  email         String
+  phone         String
+  deviceType    String
+  deviceBrand   String
+  deviceModel   String
+  issueDescription String    @db.Text
+  preferredDate DateTime
+  preferredTime String
+  status        BookingStatus @default(PENDING)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  client        Client?       @relation(fields: [clientId], references: [id])
+  ticket        RepairTicket?
+
+  @@map("bookings")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+// ─── REPAIR TICKETS ──────────────────────────────────────────
+
+enum TicketStatus {
+  NEW
+  DIAGNOSING
+  WAITING_PARTS
+  IN_REPAIR
+  READY
+  DELIVERED
+  ARCHIVED
+}
+
+enum PaymentStatus {
+  UNPAID
+  DEPOSIT
+  PAID
+  REFUNDED
+}
+
+model RepairTicket {
+  id                String        @id @default(cuid())
+  ticketNumber      String        @unique
+  clientId          String
+  bookingId         String?       @unique
+  technicianId      String?
+  deviceType        String
+  deviceBrand       String
+  deviceModel       String
+  serialNumber      String?
+  imei              String?
+  accessoriesReceived String?     @db.Text
+  issueDescription  String        @db.Text
+  diagnosis         String?       @db.Text
+  customerNotes     String?       @db.Text
+  internalNotes     String?       @db.Text
+  status            TicketStatus  @default(NEW)
+  paymentStatus     PaymentStatus @default(UNPAID)
+  depositAmount     Float?
+  totalAmount       Float?
+  estimatedCompletion DateTime?
+  tags              String[]
+  photoBefore       String[]
+  photoAfter        String[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  client            Client        @relation(fields: [clientId], references: [id])
+  booking           Booking?      @relation(fields: [bookingId], references: [id])
+  technician        User?         @relation("AssignedTechnician", fields: [technicianId], references: [id])
+  notes             TicketNote[]
+  timeline          TicketTimeline[]
+  usedParts         TicketPart[]
+  documents         Document[]
+
+  @@map("repair_tickets")
+}
+
+model TicketNote {
+  id        String   @id @default(cuid())
+  ticketId  String
+  userId    String
+  content   String   @db.Text
+  isInternal Boolean @default(true)
+  createdAt DateTime @default(now())
+
+  ticket    RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user      User         @relation(fields: [userId], references: [id])
+
+  @@map("ticket_notes")
+}
+
+model TicketTimeline {
+  id        String   @id @default(cuid())
+  ticketId  String
+  action    String
+  details   String?  @db.Text
+  userId    String?
+  createdAt DateTime @default(now())
+
+  ticket    RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@map("ticket_timeline")
+}
+
+model TicketPart {
+  id        String   @id @default(cuid())
+  ticketId  String
+  partId    String
+  quantity  Int      @default(1)
+  unitPrice Float
+  createdAt DateTime @default(now())
+
+  ticket    RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  part      InventoryItem @relation(fields: [partId], references: [id])
+
+  @@map("ticket_parts")
+}
+
+// ─── INVENTORY ───────────────────────────────────────────────
+
+model InventoryItem {
+  id            String   @id @default(cuid())
+  sku           String   @unique
+  name          String
+  description   String?
+  category      String
+  brand         String?
+  compatibleWith String[]
+  costPrice     Float
+  sellPrice     Float
+  quantity      Int      @default(0)
+  minStock      Int      @default(5)
+  barcode       String?
+  qrCode        String?
+  location      String?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  movements     StockMovement[]
+  ticketParts   TicketPart[]
+
+  @@map("inventory_items")
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+model StockMovement {
+  id        String       @id @default(cuid())
+  itemId    String
+  type      MovementType
+  quantity  Int
+  reason    String?
+  reference String?
+  userId    String?
+  createdAt DateTime     @default(now())
+
+  item      InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@map("stock_movements")
+}
+
+// ─── DOCUMENTS (OFFICE PACK) ─────────────────────────────────
+
+enum DocumentType {
+  QUOTE
+  INVOICE
+  TOTAL_LOSS_CERTIFICATE
+  REPAIR_CERTIFICATE
+  DATA_RECOVERY_CERTIFICATE
+  CONDITION_REPORT
+}
+
+enum DocumentTheme {
+  CLASSIC
+  MODERN
+  PREMIUM
+}
+
+model Document {
+  id              String        @id @default(cuid())
+  documentNumber  String        @unique
+  type            DocumentType
+  theme           DocumentTheme @default(MODERN)
+  clientId        String
+  ticketId        String?
+  status          String        @default("draft")
+  title           String?
+  companyInfo     Json
+  clientInfo      Json
+  deviceInfo      Json?
+  lineItems       Json          @default("[]")
+  subtotal        Float         @default(0)
+  vatRate         Float         @default(8.1)
+  vatAmount       Float         @default(0)
+  total           Float         @default(0)
+  notes           String?       @db.Text
+  termsText       String?       @db.Text
+  warrantyText    String?       @db.Text
+  signatureUrl    String?
+  validUntil      DateTime?
+  approvedAt      DateTime?
+  approvedBy      String?
+  pdfUrl          String?
+  docxUrl         String?
+  verificationId  String        @unique @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  client          Client        @relation(fields: [clientId], references: [id])
+  ticket          RepairTicket? @relation(fields: [ticketId], references: [id])
+
+  @@map("documents")
+}
+
+// ─── SETTINGS ────────────────────────────────────────────────
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value Json
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// ─── AUDIT LOG ───────────────────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+// ─── SERVICE CATALOG ─────────────────────────────────────────
+
+model ServiceCategory {
+  id          String    @id @default(cuid())
+  name        String
+  nameDe      String?
+  nameEn      String?
+  slug        String    @unique
+  description String?   @db.Text
+  descriptionDe String? @db.Text
+  descriptionEn String? @db.Text
+  icon        String?
+  order       Int       @default(0)
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  services    Service[]
+
+  @@map("service_categories")
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  categoryId  String
+  name        String
+  nameDe      String?
+  nameEn      String?
+  description String?  @db.Text
+  descriptionDe String? @db.Text
+  descriptionEn String? @db.Text
+  priceFrom   Float?
+  priceTo     Float?
+  fixedPrice  Float?
+  duration    Int?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  category    ServiceCategory @relation(fields: [categoryId], references: [id])
+
+  @@map("services")
+}
