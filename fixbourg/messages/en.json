@@ -1,0 +1,69 @@
+{
+  "common": {
+    "company": "Fixbourg",
+    "tagline": "Premium repair center in Switzerland",
+    "phone": "+41 79 190 19 78",
+    "email": "fixbourg@gmail.com",
+    "address": "Impasse de la Colline 3, 1754 Avry-sur-Matran, Switzerland",
+    "website": "https://fixbourg.ch"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "pricing": "Pricing",
+    "booking": "Book Now",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "login": "Login",
+    "dashboard": "Dashboard"
+  },
+  "home": {
+    "hero": {
+      "title": "Professional device repair",
+      "subtitle": "iPhone, iPad, MacBook, Samsung, consoles and more. Fast service with warranty included.",
+      "cta": "Book an appointment"
+    },
+    "features": {
+      "title": "Why choose Fixbourg?",
+      "quality": {
+        "title": "Premium quality",
+        "description": "Original parts and certified technicians"
+      },
+      "fast": {
+        "title": "Fast repair",
+        "description": "Most repairs within 24-48h"
+      },
+      "warranty": {
+        "title": "Warranty included",
+        "description": "6 months warranty on all repairs"
+      }
+    }
+  },
+  "services": {
+    "title": "Our services",
+    "smartphones": "Smartphones",
+    "tablets": "Tablets",
+    "computers": "Computers",
+    "consoles": "Consoles",
+    "microsoldering": "Micro-soldering",
+    "datarecovery": "Data recovery"
+  },
+  "booking": {
+    "title": "Book an appointment",
+    "form": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "device": "Device",
+      "issue": "Issue description",
+      "date": "Preferred date",
+      "submit": "Confirm appointment"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service"
+  }
+}

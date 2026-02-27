@@ -1,0 +1,508 @@
+// Fixbourg Database Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// AUTHENTICATION & USERS
+// ============================================
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  TECHNICIAN
+  RECEPTION
+  ACCOUNTANT
+  CLIENT
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?
+  name          String?
+  phone         String?
+  role          UserRole  @default(CLIENT)
+  image         String?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  assignedTickets RepairTicket[] @relation("AssignedTechnician")
+  createdTickets  RepairTicket[] @relation("CreatedBy")
+  client        Client?
+  auditLogs     AuditLog[]
+  notifications Notification[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================
+// CLIENTS & CRM
+// ============================================
+
+model Client {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  firstName       String
+  lastName        String
+  email           String   @unique
+  phone           String?
+  address         String?
+  city            String?
+  postalCode      String?
+  country         String   @default("Switzerland")
+  newsletterConsent Boolean @default(false)
+  notes           String?  @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repairTickets   RepairTicket[]
+  documents       Document[]
+
+  @@index([email])
+  @@index([phone])
+}
+
+// ============================================
+// REPAIR WORKFLOW
+// ============================================
+
+enum TicketStatus {
+  NEW
+  DIAGNOSING
+  WAITING_PARTS
+  IN_REPAIR
+  READY
+  DELIVERED
+  ARCHIVED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  DEPOSIT
+  PAID
+  REFUNDED
+}
+
+enum DeviceCategory {
+  SMARTPHONE
+  TABLET
+  COMPUTER
+  CONSOLE
+  OTHER
+}
+
+model RepairTicket {
+  id                String         @id @default(cuid())
+  ticketNumber      String         @unique
+  status            TicketStatus   @default(NEW)
+  paymentStatus     PaymentStatus  @default(UNPAID)
+  
+  // Client info
+  clientId          String
+  
+  // Device info
+  deviceCategory    DeviceCategory
+  deviceBrand       String
+  deviceModel       String
+  imeiSerial        String?
+  deviceCondition   String?        @db.Text
+  accessories       String?        @db.Text
+  
+  // Issue & repair
+  issueDescription  String         @db.Text
+  diagnosisNotes    String?        @db.Text
+  internalNotes     String?        @db.Text
+  customerNotes     String?        @db.Text
+  
+  // Assignment
+  assignedToId      String?
+  createdById       String
+  
+  // Dates
+  estimatedCompletion DateTime?
+  completedAt       DateTime?
+  deliveredAt       DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  
+  // Pricing
+  estimatedCost     Float?
+  finalCost         Float?
+  depositPaid       Float          @default(0)
+  
+  // Tags
+  tags              String[]
+  
+  // Priority
+  urgent            Boolean        @default(false)
+
+  // Relations
+  client            Client         @relation(fields: [clientId], references: [id])
+  assignedTo        User?          @relation("AssignedTechnician", fields: [assignedToId], references: [id])
+  createdBy         User           @relation("CreatedBy", fields: [createdById], references: [id])
+  timeline          TicketTimeline[]
+  photos            TicketPhoto[]
+  partsUsed         TicketPart[]
+  documents         Document[]
+
+  @@index([ticketNumber])
+  @@index([clientId])
+  @@index([status])
+  @@index([assignedToId])
+  @@index([createdAt])
+}
+
+model TicketTimeline {
+  id          String       @id @default(cuid())
+  ticketId    String
+  action      String
+  description String?      @db.Text
+  userId      String?
+  userName    String
+  createdAt   DateTime     @default(now())
+
+  ticket      RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+  @@index([createdAt])
+}
+
+model TicketPhoto {
+  id          String       @id @default(cuid())
+  ticketId    String
+  url         String
+  caption     String?
+  uploadedAt  DateTime     @default(now())
+
+  ticket      RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+}
+
+model TicketPart {
+  id          String       @id @default(cuid())
+  ticketId    String
+  partId      String
+  quantity    Int          @default(1)
+  unitPrice   Float
+  totalPrice  Float
+  addedAt     DateTime     @default(now())
+
+  ticket      RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  part        InventoryPart @relation(fields: [partId], references: [id])
+
+  @@index([ticketId])
+  @@index([partId])
+}
+
+// ============================================
+// INVENTORY & STOCK
+// ============================================
+
+enum StockMovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+model InventoryPart {
+  id              String   @id @default(cuid())
+  sku             String   @unique
+  name            String
+  description     String?  @db.Text
+  category        String
+  brand           String?
+  model           String?
+  
+  // Stock
+  quantity        Int      @default(0)
+  minQuantity     Int      @default(5)
+  
+  // Pricing
+  costPrice       Float
+  sellingPrice    Float
+  
+  // Barcode
+  barcode         String?
+  
+  // Metadata
+  location        String?
+  supplier        String?
+  notes           String?  @db.Text
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  movements       StockMovement[]
+  ticketParts     TicketPart[]
+
+  @@index([sku])
+  @@index([category])
+  @@index([quantity])
+}
+
+model StockMovement {
+  id          String            @id @default(cuid())
+  partId      String
+  type        StockMovementType
+  quantity    Int
+  reference   String?
+  notes       String?
+  userId      String?
+  userName    String
+  createdAt   DateTime          @default(now())
+
+  part        InventoryPart     @relation(fields: [partId], references: [id], onDelete: Cascade)
+
+  @@index([partId])
+  @@index([createdAt])
+}
+
+// ============================================
+// DOCUMENTS & OFFICE PACK
+// ============================================
+
+enum DocumentType {
+  QUOTE
+  INVOICE
+  TOTAL_LOSS_CERTIFICATE
+  REPAIR_CERTIFICATE
+  DATA_RECOVERY_CERTIFICATE
+  CONDITION_REPORT
+}
+
+enum DocumentStatus {
+  DRAFT
+  SENT
+  APPROVED
+  DECLINED
+  PAID
+  CANCELLED
+}
+
+enum DocumentTheme {
+  CLASSIC_CORPORATE
+  MODERN_MINIMAL
+  PREMIUM_GOLD
+}
+
+model Document {
+  id              String         @id @default(cuid())
+  documentNumber  String         @unique
+  type            DocumentType
+  status          DocumentStatus @default(DRAFT)
+  theme           DocumentTheme  @default(MODERN_MINIMAL)
+  
+  // Client & Ticket
+  clientId        String
+  ticketId        String?
+  
+  // Document data
+  title           String?
+  lineItems       Json           // Array of {description, quantity, unitPrice, total}
+  subtotal        Float
+  vatRate         Float          @default(8.1)
+  vatAmount       Float
+  total           Float
+  
+  // Device info (for certificates)
+  deviceInfo      Json?
+  
+  // Terms & notes
+  terms           String?        @db.Text
+  notes           String?        @db.Text
+  warrantyText    String?        @db.Text
+  
+  // Verification
+  verificationCode String        @unique @default(cuid())
+  
+  // Dates
+  issueDate       DateTime       @default(now())
+  dueDate         DateTime?
+  paidDate        DateTime?
+  
+  // Files
+  pdfUrl          String?
+  docxUrl         String?
+  
+  // Metadata
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  // Relations
+  client          Client         @relation(fields: [clientId], references: [id])
+  ticket          RepairTicket?  @relation(fields: [ticketId], references: [id])
+
+  @@index([documentNumber])
+  @@index([clientId])
+  @@index([ticketId])
+  @@index([type])
+  @@index([status])
+  @@index([verificationCode])
+}
+
+// ============================================
+// BOOKINGS
+// ============================================
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  bookingNumber   String        @unique
+  status          BookingStatus @default(PENDING)
+  
+  // Client info
+  firstName       String
+  lastName        String
+  email           String
+  phone           String
+  
+  // Service & device
+  serviceType     String
+  deviceCategory  DeviceCategory
+  deviceBrand     String?
+  deviceModel     String?
+  issueDescription String       @db.Text
+  
+  // Appointment
+  preferredDate   DateTime
+  preferredTime   String
+  
+  // Metadata
+  notes           String?       @db.Text
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  // Converted to ticket
+  convertedToTicketId String?   @unique
+
+  @@index([email])
+  @@index([status])
+  @@index([preferredDate])
+}
+
+// ============================================
+// SETTINGS & CONFIG
+// ============================================
+
+model Settings {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       Json
+  updatedAt   DateTime @updatedAt
+
+  @@index([key])
+}
+
+// ============================================
+// NOTIFICATIONS
+// ============================================
+
+enum NotificationType {
+  TICKET_ASSIGNED
+  TICKET_STATUS_CHANGED
+  QUOTE_APPROVED
+  PAYMENT_RECEIVED
+  LOW_STOCK
+  BOOKING_RECEIVED
+}
+
+model Notification {
+  id          String           @id @default(cuid())
+  userId      String
+  type        NotificationType
+  title       String
+  message     String           @db.Text
+  read        Boolean          @default(false)
+  link        String?
+  createdAt   DateTime         @default(now())
+
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([read])
+  @@index([createdAt])
+}
+
+// ============================================
+// AUDIT LOG
+// ============================================
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  userName    String
+  action      String
+  entity      String
+  entityId    String?
+  changes     Json?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([entity])
+  @@index([createdAt])
+}
