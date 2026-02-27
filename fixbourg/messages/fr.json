@@ -1,0 +1,62 @@
+{
+  "common": {
+    "company": "Fixbourg",
+    "tagline": "Réparation professionnelle en Suisse",
+    "phone": "+41 79 190 19 78",
+    "email": "fixbourg@gmail.com",
+    "address": "Impasse de la Colline 3, 1754 Avry-sur-Matran, Switzerland",
+    "website": "https://fixbourg.ch"
+  },
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "pricing": "Tarifs",
+    "booking": "Prendre RDV",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "login": "Connexion",
+    "logout": "Déconnexion",
+    "backoffice": "Backoffice",
+    "portal": "Mon Espace"
+  },
+  "home": {
+    "hero_title": "Réparation Premium pour vos Appareils",
+    "hero_subtitle": "Expert en réparation de smartphones, tablettes, ordinateurs et consoles en Suisse",
+    "cta_booking": "Prendre Rendez-vous",
+    "cta_services": "Nos Services"
+  },
+  "services": {
+    "title": "Nos Services",
+    "smartphones": "Smartphones",
+    "tablets": "Tablettes",
+    "computers": "Ordinateurs",
+    "consoles": "Consoles",
+    "microsoldering": "Micro-soudure",
+    "water_damage": "Dégâts des eaux",
+    "data_recovery": "Récupération de données"
+  },
+  "booking": {
+    "title": "Prendre Rendez-vous",
+    "form_title": "Réservez votre réparation",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "device_type": "Type d'appareil",
+    "device_brand": "Marque",
+    "device_model": "Modèle",
+    "issue": "Description du problème",
+    "preferred_date": "Date souhaitée",
+    "preferred_time": "Heure souhaitée",
+    "submit": "Réserver",
+    "success": "Votre demande a été envoyée avec succès!"
+  },
+  "footer": {
+    "company_info": "Informations",
+    "quick_links": "Liens Rapides",
+    "legal": "Mentions Légales",
+    "privacy": "Politique de Confidentialité",
+    "terms": "Conditions Générales",
+    "copyright": "© 2026 Fixbourg. Tous droits réservés."
+  }
+}

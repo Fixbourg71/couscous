@@ -1,0 +1,64 @@
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function formatCurrency(amount: number, currency: string = 'CHF'): string {
+  return new Intl.NumberFormat('fr-CH', {
+    style: 'currency',
+    currency: currency,
+  }).format(amount);
+}
+
+export function formatDate(date: Date | string, locale: string = 'fr-CH'): string {
+  const d = typeof date === 'string' ? new Date(date) : date;
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(d);
+}
+
+export function formatDateTime(date: Date | string, locale: string = 'fr-CH'): string {
+  const d = typeof date === 'string' ? new Date(date) : date;
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(d);
+}
+
+export function generateTicketNumber(): string {
+  const year = new Date().getFullYear();
+  const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+  return `REP-${year}-${random}`;
+}
+
+export function generateDocumentNumber(type: string): string {
+  const year = new Date().getFullYear();
+  const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+  const prefix = type === 'QUOTE' ? 'QUO' : type === 'INVOICE' ? 'INV' : 'CER';
+  return `${prefix}-${year}-${random}`;
+}
+
+export function generateBookingNumber(): string {
+  const year = new Date().getFullYear();
+  const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+  return `BOOK-${year}-${random}`;
+}
+
+export function calculateVAT(amount: number, vatRate: number = 8.1): { subtotal: number; vatAmount: number; total: number } {
+  const subtotal = amount;
+  const vatAmount = (subtotal * vatRate) / 100;
+  const total = subtotal + vatAmount;
+  
+  return {
+    subtotal: Math.round(subtotal * 100) / 100,
+    vatAmount: Math.round(vatAmount * 100) / 100,
+    total: Math.round(total * 100) / 100,
+  };
+}
