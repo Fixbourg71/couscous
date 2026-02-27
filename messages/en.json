@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "pricing": "Pricing",
+    "booking": "Booking",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "login": "Login",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
+  },
+  "home": {
+    "hero": {
+      "title": "Premium Repair in Switzerland",
+      "subtitle": "Experts in smartphone, tablet, computer and console repairs",
+      "cta": "Book a repair"
+    },
+    "services": {
+      "title": "Our Services",
+      "smartphone": "Smartphones",
+      "tablet": "Tablets",
+      "computer": "Computers & Mac",
+      "console": "Game consoles",
+      "microsoldering": "Micro-soldering",
+      "waterDamage": "Water damage",
+      "dataRecovery": "Data recovery"
+    }
+  },
+  "booking": {
+    "title": "Book a repair",
+    "deviceInfo": "Device information",
+    "deviceType": "Device type",
+    "brand": "Brand",
+    "model": "Model",
+    "imei": "IMEI / Serial number",
+    "issue": "Issue description",
+    "contactInfo": "Your contact details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "submit": "Submit request"
+  },
+  "dashboard": {
+    "tickets": "Tickets",
+    "clients": "Clients",
+    "inventory": "Inventory",
+    "documents": "Documents",
+    "settings": "Settings"
+  },
+  "ticket": {
+    "status": {
+      "NEW": "New",
+      "DIAGNOSING": "Diagnosing",
+      "WAITING_PARTS": "Waiting for parts",
+      "IN_REPAIR": "In repair",
+      "READY": "Ready",
+      "DELIVERED": "Delivered",
+      "ARCHIVED": "Archived"
+    },
+    "payment": {
+      "PENDING": "Pending",
+      "PARTIAL": "Partial",
+      "PAID": "Paid",
+      "REFUNDED": "Refunded"
+    }
+  },
+  "document": {
+    "quote": "Quote",
+    "invoice": "Invoice",
+    "certificate": "Total loss certificate",
+    "generate": "Generate",
+    "download": "Download",
+    "verify": "Verify"
+  },
+  "footer": {
+    "company": "Fixbourg",
+    "address": "Impasse de la Colline 3, 1754 Avry-sur-Matran, Switzerland",
+    "phone": "+41 79 190 19 78",
+    "email": "fixbourg@gmail.com",
+    "website": "https://fixbourg.ch",
+    "rights": "All rights reserved"
+  }
+}
