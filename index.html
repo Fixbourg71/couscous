@@ -3,149 +3,561 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Walida Couscous & Tajines</title>
+    <title>Fixbourg — Réparation iPhone à Strasbourg</title>
+    <meta name="description" content="Fixbourg, votre expert en réparation iPhone. Écran cassé, batterie, connecteur de charge — réparation rapide et garantie. Devis gratuit.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Walida Couscous & Tajines</h1>
-        <p>Végétarien · Méditerranéen · Halal</p>
-        <p>Ferme à 16:45 · 8,00 € minimum · 2,50 € de livraison</p>
-    </header>
-    
-    <section id="info">
-        <h2>Informations</h2>
-        <p>Allergènes et plus</p>
-    </section>
 
-    <section id="reviews">
-        <h2>4.3 Très bien</h2>
-        <p>Voir les 172 avis</p>
-    </section>
-
-    <section id="order">
-        <h2>Aucune adresse sélectionnée</h2>
-        <button>Modifier</button>
-        <button>Démarrer une commande groupée</button>
-    </section>
-
-    <nav>
-        <ul>
-            <li><a href="#entrees">LES ENTRÉES</a></li>
-            <li><a href="#couscous">LES COUSCOUS WALIDAY</a></li>
-            <li><a href="#tajines">LES TAJINES WALIDAY</a></li>
-            <li><a href="#toppings">TOPPINGS</a></li>
-            <li><a href="#desserts">LA NOTE SUCRÉE</a></li>
-            <li><a href="#boissons">BOISSONS</a></li>
-        </ul>
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">&#9881;</span> Fixbourg
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#tarifs">Tarifs</a></li>
+                <li><a href="#processus">Comment ça marche</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-nav">Devis gratuit</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </nav>
 
-    <section id="entrees">
-        <h2>LES ENTRÉES</h2>
-        <div class="menu-item">
-            <span>🍆 Zaalouk</span>
-            <p>Purée d'aubergines, tomates, ail, huile d'olive et épices</p>
-            <p>6,90 €</p>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
         </div>
-        <div class="menu-item">
-            <span>🍅 Salade Méchouia</span>
-            <p>Salade de poivrons grillés, tomates, ail, oignon, huile d'olive et épices</p>
-            <p>6,90 €</p>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">Réparation express en 30 min</span>
+                <h1>Votre iPhone mérite<br>le <span class="highlight">meilleur soin</span></h1>
+                <p class="hero-desc">Écran cassé, batterie fatiguée, problème de charge ? Chez <strong>Fixbourg</strong>, nous redonnons vie à votre iPhone avec des pièces de qualité et une garantie de 12 mois.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary btn-lg">Prendre rendez-vous</a>
+                    <a href="#tarifs" class="btn btn-outline btn-lg">Voir les tarifs</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">5 000+</span>
+                        <span class="stat-label">iPhones réparés</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.9/5</span>
+                        <span class="stat-label">Note clients</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">12 mois</span>
+                        <span class="stat-label">Garantie</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="phone-content">
+                            <div class="phone-status">&#10003; Réparé</div>
+                            <div class="phone-brand">Fixbourg</div>
+                            <div class="phone-tagline">Comme neuf.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="menu-item">
-            <span>🥕Salade de carotte au cumin</span>
-            <p>Tagliatelles de carotte, cumin, huile d'olive et ail</p>
-            <p>6,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🧆 Briouate Viande</span>
-            <p>2 pièces - Bricks de boulettes de boeuf, herbes, épices</p>
-            <p>6,90 €</p>
-        </div>
-    </section>
-
-    <section id="couscous">
-        <h2>LES COUSCOUS WALIDAY</h2>
-        <div class="menu-item">
-            <span>⚡️ Couscous Waliguez</span>
-            <p>Merguez, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>21,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🍗 Couscous Poulet</span>
-            <p>Poulet, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>17,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🧆 Couscous Baba Kefta</span>
-            <p>Boulettes de kefta, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>17,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🌱 Couscous Waligumes</span>
-            <p>Carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>15,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>👑 Couscous Le Walida</span>
-            <p>Poulet, merguez, boulettes de kefta, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>22,90 €</p>
+        <div class="hero-scroll">
+            <span>Découvrir</span>
+            <div class="scroll-arrow">&#8595;</div>
         </div>
     </section>
 
-    <section id="tajines">
-        <h2>LES TAJINES WALIDAY</h2>
-        <div class="menu-item">
-            <span>🍋 Tajine poulet citron olives</span>
-            <p>Poulet, citrons, olives, haricots verts, carottes et pommes de terre</p>
-            <p>16,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🥚 Tajine kefta oeuf</span>
-            <p>Boulettes de Kefta, oeufs et sauce tomate</p>
-            <p>16,90 €</p>
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nos services</span>
+                <h2>Toutes les réparations<br>pour votre iPhone</h2>
+                <p>Des techniciens certifiés, des pièces premium et une intervention rapide pour tous les modèles d'iPhone.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="4" width="32" height="40" rx="4" stroke="currentColor" stroke-width="2.5"/><line x1="8" y1="36" x2="40" y2="36" stroke="currentColor" stroke-width="2.5"/><line x1="8" y1="10" x2="40" y2="10" stroke="currentColor" stroke-width="2.5"/><path d="M16 18L22 24L16 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Écran cassé</h3>
+                    <p>Remplacement d'écran LCD ou OLED d'origine. Fini les fissures, retrouvez un affichage parfait.</p>
+                    <span class="service-time">&#9201; 30 min</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="10" width="20" height="32" rx="2" stroke="currentColor" stroke-width="2.5"/><line x1="18" y1="10" x2="18" y2="6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="30" y1="10" x2="30" y2="6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 22h8M24 18v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Batterie</h3>
+                    <p>Votre iPhone ne tient plus la journée ? Remplacement de batterie avec cellule haute capacité.</p>
+                    <span class="service-time">&#9201; 20 min</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2.5"/><path d="M24 16v8l6 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>Connecteur de charge</h3>
+                    <p>Problème de charge ou de synchronisation ? Nous remplaçons le connecteur Lightning ou USB-C.</p>
+                    <span class="service-time">&#9201; 45 min</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="20" r="8" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="20" r="3" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="30" width="24" height="10" rx="2" stroke="currentColor" stroke-width="2.5"/></svg>
+                    </div>
+                    <h3>Caméra</h3>
+                    <p>Caméra avant ou arrière défaillante ? Remplacement complet du module photo.</p>
+                    <span class="service-time">&#9201; 40 min</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 36V20a12 12 0 0 1 24 0v16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="22" width="8" height="12" rx="2" stroke="currentColor" stroke-width="2.5"/><rect x="32" y="22" width="8" height="12" rx="2" stroke="currentColor" stroke-width="2.5"/></svg>
+                    </div>
+                    <h3>Haut-parleur / Micro</h3>
+                    <p>Son faible ou grésillant ? Nous réparons le haut-parleur et le microphone de votre iPhone.</p>
+                    <span class="service-time">&#9201; 35 min</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="36" height="20" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M18 20v8M24 18v12M30 22v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>Diagnostic gratuit</h3>
+                    <p>Vous ne savez pas ce qui ne va pas ? Apportez votre iPhone, nous diagnostiquons gratuitement.</p>
+                    <span class="service-time">&#9201; 15 min</span>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="toppings">
-        <h2>TOPPINGS</h2>
-        <div class="menu-item">
-            <span>🍇 Raisins secs</span>
-            <p>Raisins secs parfumés à la fleur d'oranger</p>
-            <p>1,00 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🌶 Harissa</span>
-            <p></p>
-            <p>0,80 €</p>
+    <!-- TARIFS -->
+    <section class="tarifs" id="tarifs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Tarifs transparents</span>
+                <h2>Des prix clairs,<br>sans surprise</h2>
+                <p>Tous nos tarifs incluent la main d'œuvre et la garantie 12 mois. Pas de frais cachés.</p>
+            </div>
+            <div class="tarifs-table-wrapper">
+                <table class="tarifs-table">
+                    <thead>
+                        <tr>
+                            <th>Modèle</th>
+                            <th>Écran</th>
+                            <th>Batterie</th>
+                            <th>Connecteur</th>
+                            <th>Caméra arrière</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="model-name">iPhone 16 Pro Max</td>
+                            <td>329 €</td>
+                            <td>89 €</td>
+                            <td>109 €</td>
+                            <td>179 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 16 Pro</td>
+                            <td>299 €</td>
+                            <td>89 €</td>
+                            <td>109 €</td>
+                            <td>169 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 16</td>
+                            <td>249 €</td>
+                            <td>79 €</td>
+                            <td>99 €</td>
+                            <td>149 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 15 Pro Max</td>
+                            <td>289 €</td>
+                            <td>79 €</td>
+                            <td>99 €</td>
+                            <td>159 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 15 Pro</td>
+                            <td>269 €</td>
+                            <td>79 €</td>
+                            <td>99 €</td>
+                            <td>149 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 15</td>
+                            <td>219 €</td>
+                            <td>69 €</td>
+                            <td>89 €</td>
+                            <td>129 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 14 Pro Max</td>
+                            <td>259 €</td>
+                            <td>69 €</td>
+                            <td>89 €</td>
+                            <td>139 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 14 / 14 Pro</td>
+                            <td>219 €</td>
+                            <td>65 €</td>
+                            <td>85 €</td>
+                            <td>129 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 13 (tous)</td>
+                            <td>179 €</td>
+                            <td>59 €</td>
+                            <td>79 €</td>
+                            <td>109 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 12 (tous)</td>
+                            <td>149 €</td>
+                            <td>55 €</td>
+                            <td>75 €</td>
+                            <td>99 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone 11 (tous)</td>
+                            <td>119 €</td>
+                            <td>49 €</td>
+                            <td>69 €</td>
+                            <td>89 €</td>
+                        </tr>
+                        <tr>
+                            <td class="model-name">iPhone SE / XR / X</td>
+                            <td>89 €</td>
+                            <td>45 €</td>
+                            <td>65 €</td>
+                            <td>79 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tarifs-note">* Tarifs indicatifs. Un devis précis et gratuit est établi avant toute intervention.</p>
         </div>
     </section>
 
-    <section id="desserts">
-        <h2>LA NOTE SUCRÉE</h2>
-        <div class="menu-item">
-            <span>🍰 Pâtisseries orientales</span>
-            <p>Assortiment de pâtisseries marocaines (2 pièces)</p>
-            <p>4,90 €</p>
+    <!-- PROCESSUS -->
+    <section class="processus" id="processus">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Simple et rapide</span>
+                <h2>Comment ça marche ?</h2>
+                <p>En 3 étapes simples, votre iPhone est réparé.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Contactez-nous</h3>
+                    <p>Appelez-nous ou remplissez le formulaire en ligne. Nous vous donnons un devis immédiat et gratuit.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Déposez votre iPhone</h3>
+                    <p>Venez en boutique ou envoyez-nous votre appareil. Nos techniciens interviennent immédiatement.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Récupérez-le réparé</h3>
+                    <p>Votre iPhone est prêt, testé et garanti 12 mois. Comme neuf, en un temps record.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="boissons">
-        <h2>BOISSONS</h2>
-        <div class="menu-item">
-            <span>🍑 Ice Tea</span>
-            <p>Saveur pêche 33cl</p>
-            <p>2,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🥤Orangina</span>
-            <p>33 cl</p>
-            <p>2,90 €</p>
+    <!-- POURQUOI NOUS -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Pourquoi Fixbourg ?</span>
+                <h2>La confiance de<br>milliers de clients</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">&#9889;</div>
+                    <h3>Réparation express</h3>
+                    <p>La plupart des réparations sont effectuées en moins de 30 minutes, pendant que vous attendez.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#9733;</div>
+                    <h3>Pièces premium</h3>
+                    <p>Nous utilisons uniquement des pièces de qualité certifiée pour garantir la durabilité de la réparation.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#128274;</div>
+                    <h3>Garantie 12 mois</h3>
+                    <p>Toutes nos réparations sont couvertes par une garantie de 12 mois, pièces et main d'œuvre.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#128176;</div>
+                    <h3>Prix transparents</h3>
+                    <p>Devis gratuit et immédiat. Le prix annoncé est le prix final, sans mauvaise surprise.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2024 Walida Couscous & Tajines</p>
+    <!-- AVIS -->
+    <section class="avis" id="avis">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Avis clients</span>
+                <h2>Ce que disent<br>nos clients</h2>
+            </div>
+            <div class="avis-grid">
+                <div class="avis-card">
+                    <div class="avis-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="avis-text">"Écran de mon iPhone 15 Pro réparé en 25 minutes. Travail impeccable, on ne voit aucune différence avec l'original. Je recommande à 100% !"</p>
+                    <div class="avis-author">
+                        <div class="avis-avatar">S</div>
+                        <div>
+                            <strong>Sophie M.</strong>
+                            <span>iPhone 15 Pro — Écran</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="avis-card">
+                    <div class="avis-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="avis-text">"Ma batterie ne tenait plus 2 heures. Après le passage chez Fixbourg, mon iPhone 13 tient toute la journée. Service rapide et prix correct."</p>
+                    <div class="avis-author">
+                        <div class="avis-avatar">T</div>
+                        <div>
+                            <strong>Thomas R.</strong>
+                            <span>iPhone 13 — Batterie</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="avis-card">
+                    <div class="avis-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="avis-text">"Accueil très professionnel, diagnostic gratuit et réparation du connecteur de charge en moins d'une heure. Merci Fixbourg !"</p>
+                    <div class="avis-author">
+                        <div class="avis-avatar">L</div>
+                        <div>
+                            <strong>Laura K.</strong>
+                            <span>iPhone 14 — Connecteur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag">Contact</span>
+                    <h2>Besoin d'une réparation ?</h2>
+                    <p>Contactez-nous pour un devis gratuit ou passez directement en boutique. Nous sommes là pour vous aider.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">&#128205;</span>
+                            <div>
+                                <strong>Adresse</strong>
+                                <p>12 Rue du Vieux-Marché-aux-Poissons<br>67000 Strasbourg</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">&#128222;</span>
+                            <div>
+                                <strong>Téléphone</strong>
+                                <p><a href="tel:+33388000000">03 88 00 00 00</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">&#128231;</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p><a href="mailto:contact@fixbourg.fr">contact@fixbourg.fr</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">&#128336;</span>
+                            <div>
+                                <strong>Horaires</strong>
+                                <p>Lun — Ven : 9h00 — 19h00<br>Sam : 10h00 — 18h00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <h3>Demande de devis gratuit</h3>
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="votre@email.fr" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="06 00 00 00 00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="model">Modèle d'iPhone</label>
+                            <select id="model" name="model" required>
+                                <option value="" disabled selected>Sélectionnez votre modèle</option>
+                                <option>iPhone 16 Pro Max</option>
+                                <option>iPhone 16 Pro</option>
+                                <option>iPhone 16</option>
+                                <option>iPhone 15 Pro Max</option>
+                                <option>iPhone 15 Pro</option>
+                                <option>iPhone 15</option>
+                                <option>iPhone 14 Pro Max</option>
+                                <option>iPhone 14 / 14 Pro</option>
+                                <option>iPhone 13 (tous)</option>
+                                <option>iPhone 12 (tous)</option>
+                                <option>iPhone 11 (tous)</option>
+                                <option>iPhone SE / XR / X</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="problem">Décrivez le problème</label>
+                            <textarea id="problem" name="problem" rows="4" placeholder="Écran cassé, batterie faible, problème de charge..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo footer-logo">
+                        <span class="logo-icon">&#9881;</span> Fixbourg
+                    </a>
+                    <p>Expert en réparation iPhone à Strasbourg. Rapide, fiable et garanti.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#tarifs">Tarifs</a></li>
+                        <li><a href="#processus">Comment ça marche</a></li>
+                        <li><a href="#avis">Avis clients</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Écran cassé</a></li>
+                        <li><a href="#services">Batterie</a></li>
+                        <li><a href="#services">Connecteur de charge</a></li>
+                        <li><a href="#services">Caméra</a></li>
+                        <li><a href="#services">Diagnostic gratuit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Informations</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">CGV</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fixbourg — Tous droits réservés.</p>
+            </div>
+        </div>
     </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Demande envoyée !';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .step-card, .why-card, .avis-card, .contact-info, .contact-form-wrapper').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
 </body>
 </html>
