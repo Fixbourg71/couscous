@@ -1,0 +1,409 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── AUTH & USERS ────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  MANAGER
+  TECHNICIAN
+  RECEPTION
+  ACCOUNTANT
+  CLIENT
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  passwordHash   String?
+  phone          String?
+  role           Role      @default(CLIENT)
+  emailVerified  DateTime?
+  image          String?
+  active         Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  accounts       Account[]
+  sessions       Session[]
+  assignedTickets RepairTicket[] @relation("AssignedTechnician")
+  createdTickets  RepairTicket[] @relation("CreatedBy")
+  auditLogs      AuditLog[]
+  clientProfile  Client?
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ─── CLIENTS CRM ─────────────────────────────────────────────
+
+model Client {
+  id              String    @id @default(cuid())
+  userId          String?   @unique
+  firstName       String
+  lastName        String
+  email           String    @unique
+  phone           String?
+  address         String?
+  city            String?
+  postalCode      String?
+  country         String    @default("CH")
+  company         String?
+  notes           String?   @db.Text
+  newsletterOptIn Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user            User?     @relation(fields: [userId], references: [id])
+  tickets         RepairTicket[]
+  documents       Document[]
+
+  @@map("clients")
+}
+
+// ─── REPAIR TICKETS ──────────────────────────────────────────
+
+enum TicketStatus {
+  NEW
+  DIAGNOSING
+  WAITING_PARTS
+  IN_REPAIR
+  READY
+  DELIVERED
+  ARCHIVED
+}
+
+enum PaymentStatus {
+  UNPAID
+  DEPOSIT
+  PAID
+  REFUNDED
+}
+
+enum DeviceCategory {
+  SMARTPHONE
+  TABLET
+  COMPUTER
+  CONSOLE
+  OTHER
+}
+
+model RepairTicket {
+  id                String        @id @default(cuid())
+  ticketNumber      String        @unique
+  status            TicketStatus  @default(NEW)
+  paymentStatus     PaymentStatus @default(UNPAID)
+
+  // Client
+  clientId          String
+  client            Client        @relation(fields: [clientId], references: [id])
+
+  // Device
+  deviceCategory    DeviceCategory
+  deviceBrand       String
+  deviceModel       String
+  deviceImei        String?
+  deviceSerial      String?
+  devicePassword    String?
+  accessoriesReceived String?     @db.Text
+
+  // Issue
+  issueDescription  String        @db.Text
+  internalNotes     String?       @db.Text
+  customerNotes     String?       @db.Text
+
+  // Assignment
+  technicianId      String?
+  technician        User?         @relation("AssignedTechnician", fields: [technicianId], references: [id])
+  createdById       String?
+  createdBy         User?         @relation("CreatedBy", fields: [createdById], references: [id])
+
+  // Dates
+  estimatedCompletion DateTime?
+  completedAt       DateTime?
+  deliveredAt       DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  // Tags
+  tags              String[]
+
+  // Relations
+  photos            TicketPhoto[]
+  timeline          TicketTimeline[]
+  partsUsed         PartUsage[]
+  documents         Document[]
+  booking           Booking?
+
+  @@map("repair_tickets")
+}
+
+model TicketPhoto {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  url       String
+  caption   String?
+  type      String   @default("before") // before, after, diagnostic
+  createdAt DateTime @default(now())
+
+  @@map("ticket_photos")
+}
+
+model TicketTimeline {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  action    String
+  details   String?  @db.Text
+  userId    String?
+  userName  String?
+  createdAt DateTime @default(now())
+
+  @@map("ticket_timeline")
+}
+
+// ─── INVENTORY ───────────────────────────────────────────────
+
+model Part {
+  id          String   @id @default(cuid())
+  sku         String   @unique
+  name        String
+  description String?  @db.Text
+  category    String
+  brand       String?
+  costPrice   Float    @default(0)
+  sellPrice   Float    @default(0)
+  quantity    Int      @default(0)
+  minStock    Int      @default(5)
+  barcode     String?
+  location    String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  movements   StockMovement[]
+  usages      PartUsage[]
+
+  @@map("parts")
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUST
+}
+
+model StockMovement {
+  id        String       @id @default(cuid())
+  partId    String
+  part      Part         @relation(fields: [partId], references: [id])
+  type      MovementType
+  quantity  Int
+  reason    String?
+  userId    String?
+  createdAt DateTime     @default(now())
+
+  @@map("stock_movements")
+}
+
+model PartUsage {
+  id        String       @id @default(cuid())
+  partId    String
+  part      Part         @relation(fields: [partId], references: [id])
+  ticketId  String
+  ticket    RepairTicket @relation(fields: [ticketId], references: [id])
+  quantity  Int          @default(1)
+  unitPrice Float
+  createdAt DateTime     @default(now())
+
+  @@map("part_usages")
+}
+
+// ─── DOCUMENTS (OFFICE PACK) ─────────────────────────────────
+
+enum DocumentType {
+  QUOTE
+  INVOICE
+  TOTAL_LOSS_CERTIFICATE
+  REPAIR_CERTIFICATE
+  DATA_RECOVERY_CERTIFICATE
+  DEVICE_CONDITION_REPORT
+}
+
+enum DocumentTheme {
+  CLASSIC
+  MODERN
+  PREMIUM_GOLD
+}
+
+enum DocumentStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+  PAID
+  CANCELLED
+}
+
+model Document {
+  id             String         @id @default(cuid())
+  documentNumber String         @unique
+  type           DocumentType
+  theme          DocumentTheme  @default(MODERN)
+  status         DocumentStatus @default(DRAFT)
+
+  // Relations
+  clientId       String
+  client         Client         @relation(fields: [clientId], references: [id])
+  ticketId       String?
+  ticket         RepairTicket?  @relation(fields: [ticketId], references: [id])
+
+  // Content
+  title          String?
+  notes          String?        @db.Text
+  termsText      String?        @db.Text
+  warrantyText   String?        @db.Text
+
+  // Device info (snapshot)
+  deviceModel    String?
+  deviceImei     String?
+  deviceSerial   String?
+  deviceCondition String?       @db.Text
+
+  // Financial
+  subtotal       Float          @default(0)
+  vatRate        Float          @default(8.1)
+  vatAmount      Float          @default(0)
+  total          Float          @default(0)
+  currency       String         @default("CHF")
+
+  // Dates
+  issueDate      DateTime       @default(now())
+  dueDate        DateTime?
+  validUntil     DateTime?
+
+  // Verification
+  verificationId String         @unique @default(cuid())
+
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  lineItems      DocumentLineItem[]
+
+  @@map("documents")
+}
+
+model DocumentLineItem {
+  id          String   @id @default(cuid())
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  description String
+  quantity    Float    @default(1)
+  unitPrice   Float    @default(0)
+  total       Float    @default(0)
+  sortOrder   Int      @default(0)
+
+  @@map("document_line_items")
+}
+
+// ─── BOOKING ─────────────────────────────────────────────────
+
+model Booking {
+  id            String   @id @default(cuid())
+  ticketId      String?  @unique
+  ticket        RepairTicket? @relation(fields: [ticketId], references: [id])
+
+  // Client info
+  clientName    String
+  clientEmail   String
+  clientPhone   String?
+
+  // Device
+  deviceCategory DeviceCategory
+  deviceBrand   String
+  deviceModel   String
+  issueDescription String @db.Text
+
+  // Schedule
+  preferredDate DateTime
+  preferredTime String
+  confirmed     Boolean  @default(false)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("bookings")
+}
+
+// ─── SETTINGS ────────────────────────────────────────────────
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String @db.Text
+
+  @@map("settings")
+}
+
+// ─── AUDIT LOG ───────────────────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  details   String?  @db.Text
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@map("audit_logs")
+}
