@@ -1,0 +1,81 @@
+{
+  "common": {
+    "company": "Fixbourg",
+    "tagline": "Schweizer Premium-Reparaturzentrum",
+    "phone": "+41 79 190 19 78",
+    "email": "fixbourg@gmail.com",
+    "address": "Impasse de la Colline 3",
+    "city": "1754 Avry-sur-Matran",
+    "country": "Schweiz",
+    "website": "https://fixbourg.ch"
+  },
+  "nav": {
+    "home": "Startseite",
+    "services": "Dienstleistungen",
+    "pricing": "Preise",
+    "booking": "Buchen",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "login": "Anmelden",
+    "dashboard": "Dashboard",
+    "logout": "Abmelden"
+  },
+  "home": {
+    "hero": {
+      "title": "Professionelle Reparaturen für alle Ihre Geräte",
+      "subtitle": "Smartphones, Tablets, Computer, Konsolen - Premium-Service in der Schweiz",
+      "cta": "Reparatur buchen"
+    },
+    "services": {
+      "title": "Unsere Dienstleistungen",
+      "smartphone": "Smartphones",
+      "tablet": "Tablets",
+      "computer": "Computer & Mac",
+      "console": "Spielkonsolen",
+      "microsoldering": "Mikrolöten",
+      "waterDamage": "Wasserschaden",
+      "dataRecovery": "Datenrettung"
+    }
+  },
+  "booking": {
+    "title": "Reparatur buchen",
+    "deviceInfo": "Geräteinformationen",
+    "deviceType": "Gerätetyp",
+    "brand": "Marke",
+    "model": "Modell",
+    "imeiSerial": "IMEI / Seriennummer",
+    "password": "Entsperrcode (optional)",
+    "issue": "Problembeschreibung",
+    "contactInfo": "Ihre Kontaktdaten",
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "submit": "Anfrage absenden"
+  },
+  "ticket": {
+    "status": {
+      "NEW": "Neu",
+      "DIAGNOSING": "Diagnose läuft",
+      "WAITING_PARTS": "Warten auf Teile",
+      "IN_REPAIR": "In Reparatur",
+      "READY": "Bereit",
+      "DELIVERED": "Geliefert",
+      "ARCHIVED": "Archiviert"
+    },
+    "payment": {
+      "PENDING": "Ausstehend",
+      "PARTIAL": "Teilweise",
+      "PAID": "Bezahlt",
+      "REFUNDED": "Erstattet"
+    }
+  },
+  "document": {
+    "quote": "Angebot",
+    "invoice": "Rechnung",
+    "certificate": "Totalschadenzertifikat",
+    "subtotal": "Zwischensumme",
+    "vat": "MwSt",
+    "total": "Gesamt",
+    "verify": "Dokument überprüfen"
+  }
+}

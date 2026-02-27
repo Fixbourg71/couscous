@@ -1,0 +1,81 @@
+{
+  "common": {
+    "company": "Fixbourg",
+    "tagline": "Swiss premium repair center",
+    "phone": "+41 79 190 19 78",
+    "email": "fixbourg@gmail.com",
+    "address": "Impasse de la Colline 3",
+    "city": "1754 Avry-sur-Matran",
+    "country": "Switzerland",
+    "website": "https://fixbourg.ch"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "pricing": "Pricing",
+    "booking": "Book",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "login": "Login",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
+  },
+  "home": {
+    "hero": {
+      "title": "Professional repairs for all your devices",
+      "subtitle": "Smartphones, tablets, computers, consoles - Premium service in Switzerland",
+      "cta": "Book a repair"
+    },
+    "services": {
+      "title": "Our services",
+      "smartphone": "Smartphones",
+      "tablet": "Tablets",
+      "computer": "Computers & Mac",
+      "console": "Game consoles",
+      "microsoldering": "Micro-soldering",
+      "waterDamage": "Water damage",
+      "dataRecovery": "Data recovery"
+    }
+  },
+  "booking": {
+    "title": "Book a repair",
+    "deviceInfo": "Device information",
+    "deviceType": "Device type",
+    "brand": "Brand",
+    "model": "Model",
+    "imeiSerial": "IMEI / Serial number",
+    "password": "Unlock code (optional)",
+    "issue": "Problem description",
+    "contactInfo": "Your contact details",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "submit": "Submit request"
+  },
+  "ticket": {
+    "status": {
+      "NEW": "New",
+      "DIAGNOSING": "Diagnosing",
+      "WAITING_PARTS": "Waiting for parts",
+      "IN_REPAIR": "In repair",
+      "READY": "Ready",
+      "DELIVERED": "Delivered",
+      "ARCHIVED": "Archived"
+    },
+    "payment": {
+      "PENDING": "Pending",
+      "PARTIAL": "Partial",
+      "PAID": "Paid",
+      "REFUNDED": "Refunded"
+    }
+  },
+  "document": {
+    "quote": "Quote",
+    "invoice": "Invoice",
+    "certificate": "Total loss certificate",
+    "subtotal": "Subtotal",
+    "vat": "VAT",
+    "total": "Total",
+    "verify": "Verify document"
+  }
+}
