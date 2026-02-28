@@ -3,149 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Walida Couscous & Tajines</title>
+    <title>PhoneRepair Pro - Réparation de Smartphones</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Walida Couscous & Tajines</h1>
-        <p>Végétarien · Méditerranéen · Halal</p>
-        <p>Ferme à 16:45 · 8,00 € minimum · 2,50 € de livraison</p>
-    </header>
-    
-    <section id="info">
-        <h2>Informations</h2>
-        <p>Allergènes et plus</p>
-    </section>
-
-    <section id="reviews">
-        <h2>4.3 Très bien</h2>
-        <p>Voir les 172 avis</p>
-    </section>
-
-    <section id="order">
-        <h2>Aucune adresse sélectionnée</h2>
-        <button>Modifier</button>
-        <button>Démarrer une commande groupée</button>
-    </section>
-
-    <nav>
-        <ul>
-            <li><a href="#entrees">LES ENTRÉES</a></li>
-            <li><a href="#couscous">LES COUSCOUS WALIDAY</a></li>
-            <li><a href="#tajines">LES TAJINES WALIDAY</a></li>
-            <li><a href="#toppings">TOPPINGS</a></li>
-            <li><a href="#desserts">LA NOTE SUCRÉE</a></li>
-            <li><a href="#boissons">BOISSONS</a></li>
-        </ul>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">📱</span>
+                <span class="brand-name">PhoneRepair Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Accueil</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#booking" class="nav-link">Réserver</a></li>
+                <li><a href="#tracking" class="nav-link">Suivi</a></li>
+                <li><a href="#admin" class="nav-link">Admin</a></li>
+            </ul>
+        </div>
     </nav>
 
-    <section id="entrees">
-        <h2>LES ENTRÉES</h2>
-        <div class="menu-item">
-            <span>🍆 Zaalouk</span>
-            <p>Purée d'aubergines, tomates, ail, huile d'olive et épices</p>
-            <p>6,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🍅 Salade Méchouia</span>
-            <p>Salade de poivrons grillés, tomates, ail, oignon, huile d'olive et épices</p>
-            <p>6,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🥕Salade de carotte au cumin</span>
-            <p>Tagliatelles de carotte, cumin, huile d'olive et ail</p>
-            <p>6,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🧆 Briouate Viande</span>
-            <p>2 pièces - Bricks de boulettes de boeuf, herbes, épices</p>
-            <p>6,90 €</p>
-        </div>
-    </section>
-
-    <section id="couscous">
-        <h2>LES COUSCOUS WALIDAY</h2>
-        <div class="menu-item">
-            <span>⚡️ Couscous Waliguez</span>
-            <p>Merguez, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>21,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🍗 Couscous Poulet</span>
-            <p>Poulet, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>17,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🧆 Couscous Baba Kefta</span>
-            <p>Boulettes de kefta, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>17,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🌱 Couscous Waligumes</span>
-            <p>Carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>15,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>👑 Couscous Le Walida</span>
-            <p>Poulet, merguez, boulettes de kefta, carottes, navets, choux blancs, potirons, courgettes, pois chiches et semoule de blé</p>
-            <p>22,90 €</p>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Réparation de Smartphones Professionnelle</h1>
+                <p class="hero-subtitle">Réparation rapide, garantie 6 mois, pièces d'origine</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">10,000+</div>
+                        <div class="stat-label">Réparations</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Délai moyen</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="scrollToSection('booking')">Réserver maintenant</button>
+            </div>
         </div>
     </section>
 
-    <section id="tajines">
-        <h2>LES TAJINES WALIDAY</h2>
-        <div class="menu-item">
-            <span>🍋 Tajine poulet citron olives</span>
-            <p>Poulet, citrons, olives, haricots verts, carottes et pommes de terre</p>
-            <p>16,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🥚 Tajine kefta oeuf</span>
-            <p>Boulettes de Kefta, oeufs et sauce tomate</p>
-            <p>16,90 €</p>
-        </div>
-    </section>
-
-    <section id="toppings">
-        <h2>TOPPINGS</h2>
-        <div class="menu-item">
-            <span>🍇 Raisins secs</span>
-            <p>Raisins secs parfumés à la fleur d'oranger</p>
-            <p>1,00 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🌶 Harissa</span>
-            <p></p>
-            <p>0,80 €</p>
-        </div>
-    </section>
-
-    <section id="desserts">
-        <h2>LA NOTE SUCRÉE</h2>
-        <div class="menu-item">
-            <span>🍰 Pâtisseries orientales</span>
-            <p>Assortiment de pâtisseries marocaines (2 pièces)</p>
-            <p>4,90 €</p>
-        </div>
-    </section>
-
-    <section id="boissons">
-        <h2>BOISSONS</h2>
-        <div class="menu-item">
-            <span>🍑 Ice Tea</span>
-            <p>Saveur pêche 33cl</p>
-            <p>2,90 €</p>
-        </div>
-        <div class="menu-item">
-            <span>🥤Orangina</span>
-            <p>33 cl</p>
-            <p>2,90 €</p>
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Écran cassé</h3>
+                    <p>Remplacement d'écran LCD/OLED pour tous modèles</p>
+                    <div class="service-price">À partir de 49€</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔋</div>
+                    <h3>Batterie</h3>
+                    <p>Changement de batterie, autonomie retrouvée</p>
+                    <div class="service-price">À partir de 39€</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📷</div>
+                    <h3>Caméra</h3>
+                    <p>Réparation caméra avant/arrière</p>
+                    <div class="service-price">À partir de 59€</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔊</div>
+                    <h3>Audio</h3>
+                    <p>Haut-parleur, micro, prise jack</p>
+                    <div class="service-price">À partir de 45€</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💧</div>
+                    <h3>Oxydation</h3>
+                    <p>Traitement après contact avec l'eau</p>
+                    <div class="service-price">À partir de 69€</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Connecteur charge</h3>
+                    <p>Réparation port de charge</p>
+                    <div class="service-price">À partir de 55€</div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2024 Walida Couscous & Tajines</p>
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">Réserver une Réparation</h2>
+            <div class="booking-container">
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="customerName">Nom complet</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email</label>
+                        <input type="email" id="customerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Téléphone</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deviceBrand">Marque</label>
+                        <select id="deviceBrand" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="Apple">Apple</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Huawei">Huawei</option>
+                            <option value="Xiaomi">Xiaomi</option>
+                            <option value="OnePlus">OnePlus</option>
+                            <option value="Google">Google</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="deviceModel">Modèle</label>
+                        <input type="text" id="deviceModel" placeholder="Ex: iPhone 14 Pro" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="repairType">Type de réparation</label>
+                        <select id="repairType" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="Écran">Écran cassé</option>
+                            <option value="Batterie">Batterie</option>
+                            <option value="Caméra">Caméra</option>
+                            <option value="Audio">Audio</option>
+                            <option value="Oxydation">Oxydation</option>
+                            <option value="Connecteur">Connecteur charge</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Date souhaitée</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description du problème</label>
+                        <textarea id="description" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Envoyer la demande</button>
+                </form>
+                <div id="bookingSuccess" class="success-message" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h3>Demande envoyée avec succès!</h3>
+                    <p>Votre numéro de suivi: <strong id="trackingNumber"></strong></p>
+                    <p>Nous vous contacterons sous 24h pour confirmer votre rendez-vous.</p>
+                    <button class="btn btn-secondary" onclick="resetBookingForm()">Nouvelle demande</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section id="tracking" class="tracking">
+        <div class="container">
+            <h2 class="section-title">Suivre ma Réparation</h2>
+            <div class="tracking-container">
+                <div class="tracking-search">
+                    <input type="text" id="trackingInput" placeholder="Entrez votre numéro de suivi">
+                    <button class="btn btn-primary" onclick="trackRepair()">Rechercher</button>
+                </div>
+                <div id="trackingResult" class="tracking-result" style="display: none;">
+                    <div class="tracking-info">
+                        <h3>Réparation #<span id="trackingId"></span></h3>
+                        <div class="tracking-details">
+                            <p><strong>Client:</strong> <span id="trackingCustomer"></span></p>
+                            <p><strong>Appareil:</strong> <span id="trackingDevice"></span></p>
+                            <p><strong>Type:</strong> <span id="trackingType"></span></p>
+                            <p><strong>Date:</strong> <span id="trackingDate"></span></p>
+                        </div>
+                    </div>
+                    <div class="tracking-timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Demande reçue</h4>
+                                <p>Votre demande a été enregistrée</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" id="timeline-diagnostic">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Diagnostic</h4>
+                                <p>Analyse du problème en cours</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" id="timeline-repair">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Réparation</h4>
+                                <p>Intervention technique</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" id="timeline-testing">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Tests qualité</h4>
+                                <p>Vérification complète</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" id="timeline-ready">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h4>Prêt</h4>
+                                <p>Disponible pour récupération</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="trackingNotFound" class="error-message" style="display: none;">
+                    Aucune réparation trouvée avec ce numéro.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="admin">
+        <div class="container">
+            <h2 class="section-title">Tableau de Bord Admin</h2>
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">📋</div>
+                    <div class="admin-stat-value" id="totalRepairs">0</div>
+                    <div class="admin-stat-label">Total réparations</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">⏳</div>
+                    <div class="admin-stat-value" id="pendingRepairs">0</div>
+                    <div class="admin-stat-label">En attente</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">🔧</div>
+                    <div class="admin-stat-value" id="inProgressRepairs">0</div>
+                    <div class="admin-stat-label">En cours</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">✓</div>
+                    <div class="admin-stat-value" id="completedRepairs">0</div>
+                    <div class="admin-stat-label">Terminées</div>
+                </div>
+            </div>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Appareil</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="repairsTableBody">
+                        <tr>
+                            <td colspan="7" class="no-data">Aucune réparation enregistrée</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PhoneRepair Pro</h3>
+                    <p>Votre expert en réparation de smartphones depuis 2020</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📞 01 23 45 67 89</p>
+                    <p>📧 contact@phonerepairpro.fr</p>
+                    <p>📍 123 Rue de la Réparation, 75001 Paris</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horaires</h4>
+                    <p>Lun - Ven: 9h - 19h</p>
+                    <p>Sam: 10h - 18h</p>
+                    <p>Dim: Fermé</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PhoneRepair Pro. Tous droits réservés.</p>
+            </div>
+        </div>
     </footer>
+
+    <script src="app.js"></script>
 </body>
 </html>
